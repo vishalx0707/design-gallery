@@ -1,0 +1,5 @@
+review/
+assets/
+*.py
+render_grit.cjs
+qa_gallery.cjs
