@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f2ee">
-  <meta name="description" content="My designs. A collection of 24 posters, made with grit.">
-  <title>My designs — 24 Posters</title>
+  <meta name="description" content="My designs. Poster work by Vishal Kaithoju, including the GRIET Drone Club collection.">
+  <title>My designs — Vishal Kaithoju</title>
   <link rel="preload" href="fonts/commissioner.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=2">
   <script defer src="data.js"></script>
@@ -17,6 +17,7 @@
     <nav class="view-switch" aria-label="Gallery view">
       <button type="button" id="flow-view" class="selected" aria-pressed="true"><span class="view-icon">≋</span> Scroll</button>
       <button type="button" id="index-view" aria-pressed="false"><span class="index-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Index <span class="view-total">24</span></button>
+      <a class="gallery-jump" href="#drone-club">Drone Club <span aria-hidden="true">↓</span></a>
     </nav>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -32,7 +33,7 @@
       <div class="cover-bottom"><a href="#gallery" class="enter-link">THE COLLECTION <span>↓</span></a><span class="cover-count">01—24</span></div>
     </section>
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-heading"><h2 id="gallery-title">Selected posters</h2><span>01—24</span><p>Click a piece. Take your time.</p></div>
+      <div class="gallery-heading"><h2 id="gallery-title">Selected posters</h2><span>01—24</span></div>
       <div class="gallery" id="work-grid"></div>
     </section>
     <section class="club-section" id="drone-club" aria-labelledby="club-title">
@@ -40,26 +41,8 @@
         <h2 id="club-title">GRIET Drone Club</h2>
         <p>Poster concepts for the drone workshop and ideathon.</p>
       </div>
-      <div class="club-gallery">
-        <figure class="club-poster">
-          <a href="posters/drone-flight-signal.webp" aria-label="View the Flight Signal poster at full size">
-            <img src="posters/drone-flight-signal.webp" width="960" height="1280" alt="Flight Signal poster, with an ASCII quadcopter and orange event details" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Flight Signal</figcaption>
-        </figure>
-        <figure class="club-poster">
-          <a href="posters/drone-flight-botanica.webp" aria-label="View the Flight Botanica poster at full size">
-            <img src="posters/drone-flight-botanica.webp" width="960" height="1280" alt="Flight Botanica poster, with a blue drone engraving and botanical linework" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Flight Botanica <a href="https://www.behance.net/gallery/158024607/DJI-Avata" target="_blank" rel="noopener noreferrer">Render by zhidao huan</a></figcaption>
-        </figure>
-        <figure class="club-poster">
-          <a href="posters/drone-acid-flight.webp" aria-label="View the Acid Flight poster at full size">
-            <img src="posters/drone-acid-flight.webp" width="960" height="1280" alt="Acid Flight poster, with lime blackletter and a grain-printed drone" loading="lazy" decoding="async">
-          </a>
-          <figcaption>Acid Flight <a href="https://in.pinterest.com/pin/16325617396555930/" target="_blank" rel="noopener noreferrer">Render by LEI YANG</a></figcaption>
-        </figure>
-      </div>
+      <div class="club-gallery" id="club-grid"></div>
+      <p class="club-note">I made these for my college drone club. I didn’t make the cut, so the posters live here.</p>
     </section>
     <p class="designer-credit">Designed by <a href="https://vishalkaithoju.com" target="_blank" rel="noopener noreferrer">Vishal ↗</a></p>
     <footer class="footer">
@@ -73,6 +56,7 @@
     <div class="viewer-shell">
       <div class="viewer-header"><span id="viewer-count">01 / 24</span><h2 id="viewer-title"></h2><button type="button" id="close-viewer" aria-label="Close poster">CLOSE <span>×</span></button></div>
       <div class="viewer-stage"><img id="viewer-image" alt=""></div>
+      <div class="viewer-related" id="viewer-related" role="group" aria-label="Related poster variants" hidden></div>
       <div class="viewer-footer"><div class="viewer-navigation"><button type="button" id="prev" aria-label="Previous poster">←</button><span id="viewer-category"></span><button type="button" id="next" aria-label="Next poster">→</button></div><div class="viewer-links"><button type="button" id="toggle-details" aria-expanded="false" aria-controls="viewer-details">DETAILS +</button><a id="viewer-download" download>DOWNLOAD ↗</a></div></div>
       <div class="viewer-details" id="viewer-details" hidden><p id="viewer-copy"></p><div><span>IMAGE SOURCE</span><div id="viewer-sources"></div></div></div>
     </div>

@@ -5,6 +5,7 @@ import { Flip } from 'gsap/Flip';
 import { createCover } from './cover.js';
 import { createGritWordmark } from './grit-wordmark.js';
 import { createShaderButton } from './shader-button.js';
+import { clubPosterSets } from './club-posters.js';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 const works=window.GALLERY_WORKS || [];
@@ -13,6 +14,10 @@ const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const grid=document.querySelector('#work-grid');
 const dialog=document.querySelector('#viewer');
 const image=document.querySelector('#viewer-image');
+const related=document.querySelector('#viewer-related');
+const details=document.querySelector('#viewer-details');
+const detailsButton=document.querySelector('#toggle-details');
+let viewerWorks=works;
 const cover=document.querySelector('.cover');
 const cursor=document.querySelector('.art-cursor');
 let activeIndex=0,mode='flow',lastTrigger=null,switching=false,closing=false;
@@ -44,6 +49,26 @@ works.forEach((work,index)=>{
   button.addEventListener('pointerleave',()=>{showCursor(false);rx(0);ry(0);lift(0)});
  }
 });
+
+const clubGrid = document.querySelector('#club-grid');
+for (const set of clubPosterSets) {
+ const card = document.createElement('figure');
+ card.className = 'club-poster';
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.setAttribute('aria-label', `Open ${set.title} poster set`);
+ const thumbnail = new Image(480, 640);
+ thumbnail.src = set.thumbnail;
+ thumbnail.alt = '';
+ thumbnail.loading = 'lazy';
+ thumbnail.decoding = 'async';
+ button.append(thumbnail);
+ button.addEventListener('click', () => open(0, button, set.works));
+ const caption = document.createElement('figcaption');
+ caption.textContent = set.title;
+ card.append(button, caption);
+ clubGrid.append(card);
+}
 
 function goTo(target,immediate=false){
  if(lenis){lenis.resize();lenis.scrollTo(target,{offset:target===0?0:-100,immediate});}
@@ -96,23 +121,86 @@ if(!reduce){
 document.fonts.ready.then(()=>{ScrollTrigger.refresh();lenis?.resize()});
 addEventListener('resize',()=>{ScrollTrigger.refresh();lenis?.resize();updateProgress()},{passive:true});
 
-function render(index,animate=false){
- activeIndex=(index+works.length)%works.length;const work=works[activeIndex];
- document.querySelector('#viewer-count').textContent=String(work.id).padStart(2,'0')+' / 24';
- document.querySelector('#viewer-title').textContent=work.title;
- document.querySelector('#viewer-category').textContent=work.category.toUpperCase();
- document.querySelector('#viewer-copy').textContent=work.copy;
- image.alt=`${work.title} — full poster`;image.src=work.image;
- if(animate&&!reduce){gsap.fromTo(image,{opacity:.3,scale:.985},{opacity:1,scale:1,duration:.4,ease:'power2.out',overwrite:true})}
- const download=document.querySelector('#viewer-download');download.href=work.image;download.download=work.slug+'.webp';
- const sources=document.querySelector('#viewer-sources');sources.replaceChildren();
- work.sourceLinks.forEach((s,i)=>{const link=document.createElement('a');link.href=s.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Pinterest'+(work.sourceLinks.length>1?' '+(i+1):'')+' ↗';sources.append(link)});
- for(const i of [activeIndex-1,activeIndex+1]){const preload=new Image();preload.src=works[(i+works.length)%works.length].image;}
+function render(index, animate = false) {
+ activeIndex = (index + viewerWorks.length) % viewerWorks.length;
+ const work = viewerWorks[activeIndex];
+ const isClubSet = viewerWorks !== works;
+ const count = String(work.id ?? activeIndex + 1).padStart(2, '0');
+ document.querySelector('#viewer-count').textContent = `${count} / ${String(viewerWorks.length).padStart(2, '0')}`;
+ document.querySelector('#viewer-title').textContent = work.title;
+ document.querySelector('#viewer-category').textContent = work.category.toUpperCase();
+
+ const copy = document.querySelector('#viewer-copy');
+ copy.textContent = work.copy ?? '';
+ copy.hidden = !work.copy;
+ details.classList.toggle('viewer-credits-only', copy.hidden);
+ detailsButton.hidden = !work.copy && !work.sourceLinks.length;
+ if (detailsButton.hidden) setDetails(false);
+
+ image.alt = isClubSet ? `${work.title} — ${work.category} poster` : `${work.title} — full poster`;
+ image.src = work.image;
+ if (animate && !reduce) {
+  gsap.fromTo(image, { opacity: .3, scale: .985 }, { opacity: 1, scale: 1, duration: .4, ease: 'power2.out', overwrite: true });
+ }
+ const download = document.querySelector('#viewer-download');
+ download.href = work.image;
+ download.download = `${work.slug}.webp`;
+ const sources = document.querySelector('#viewer-sources');
+ sources.replaceChildren();
+ work.sourceLinks.forEach((source, i) => {
+  const link = document.createElement('a');
+  link.href = source.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const fallbackLabel = work.sourceLinks.length > 1 ? `Pinterest ${i + 1}` : 'Pinterest';
+  link.textContent = `${source.label || fallbackLabel} ↗`;
+  sources.append(link);
+ });
+ if (isClubSet) {
+  Array.from(related.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === activeIndex)));
+ } else {
+  for (const i of [activeIndex - 1, activeIndex + 1]) {
+   const preload = new Image();
+   preload.src = viewerWorks[(i + viewerWorks.length) % viewerWorks.length].image;
+  }
+ }
 }
-function open(index,trigger){
- if(dialog.open)return;lastTrigger=trigger;render(index);showCursor(false);lenis?.stop();document.body.style.overflow='hidden';dialog.showModal();closing=false;
- gsap.set(dialog,{opacity:reduce?1:0});gsap.to(dialog,{opacity:1,duration:reduce?0:.28,ease:'power2.out'});
- if(!reduce)gsap.fromTo(image,{scale:.96,y:18},{scale:1,y:0,duration:.6,ease:'power3.out'});
+
+function setDetails(show) {
+ details.hidden = !show;
+ detailsButton.setAttribute('aria-expanded', String(show));
+ detailsButton.textContent = show ? 'DETAILS −' : 'DETAILS +';
+}
+
+function open(index, trigger, collection = works) {
+ if (dialog.open) return;
+ lastTrigger = trigger;
+ viewerWorks = collection;
+ related.replaceChildren();
+ related.hidden = viewerWorks === works;
+ if (!related.hidden) {
+  viewerWorks.forEach((work, i) => {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'viewer-variant';
+   const thumbnail = new Image();
+   thumbnail.src = work.image;
+   thumbnail.alt = '';
+   button.append(thumbnail, work.category);
+   button.addEventListener('click', () => render(i, true));
+   related.append(button);
+  });
+ }
+ setDetails(false);
+ render(index);
+ showCursor(false);
+ lenis?.stop();
+ document.body.style.overflow = 'hidden';
+ dialog.showModal();
+ closing = false;
+ gsap.set(dialog, { opacity: reduce ? 1 : 0 });
+ gsap.to(dialog, { opacity: 1, duration: reduce ? 0 : .28, ease: 'power2.out' });
+ if (!reduce) gsap.fromTo(image, { scale: .96, y: 18 }, { scale: 1, y: 0, duration: .6, ease: 'power3.out' });
 }
 function close(){
  if(closing||!dialog.open)return;closing=true;
@@ -122,10 +210,10 @@ document.querySelector('#close-viewer').addEventListener('click',close);
 dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
 document.querySelector('#prev').addEventListener('click',()=>render(activeIndex-1,true));
 document.querySelector('#next').addEventListener('click',()=>render(activeIndex+1,true));
-document.querySelector('#toggle-details').addEventListener('click',()=>{
- const details=document.querySelector('#viewer-details'),button=document.querySelector('#toggle-details');const show=details.hidden;
- details.hidden=!show;button.setAttribute('aria-expanded',String(show));button.textContent=show?'DETAILS −':'DETAILS +';
- if(show&&!reduce)gsap.fromTo(details,{opacity:0,y:8},{opacity:1,y:0,duration:.3});
+detailsButton.addEventListener('click', () => {
+ const show = details.hidden;
+ setDetails(show);
+ if (show && !reduce) gsap.fromTo(details, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3 });
 });
 window.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft'){e.preventDefault();render(activeIndex-1,true)}if(e.key==='ArrowRight'){e.preventDefault();render(activeIndex+1,true)}});
 let touchStart=null;
