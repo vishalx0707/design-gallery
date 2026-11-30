@@ -4,61 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f2ee">
-  <meta name="description" content="My designs. Poster work by Vishal Kaithoju, including the GRIET Drone Club collection.">
+  <meta name="description" content="Poster work by Vishal Kaithoju, including the GRIET Drone Club collection.">
   <title>My designs — Vishal Kaithoju</title>
   <link rel="preload" href="fonts/commissioner.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=2">
   <script defer src="data.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=2" data-effects-src="effects.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#gallery">Skip to posters</a>
   <header class="topbar">
-    <nav class="view-switch" aria-label="Gallery view">
-      <button type="button" id="flow-view" class="selected" aria-pressed="true"><span class="view-icon">≋</span> Scroll</button>
-      <button type="button" id="index-view" aria-pressed="false"><span class="index-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Index <span class="view-total">24</span></button>
-      <a class="gallery-jump" href="#drone-club">Drone Club <span aria-hidden="true">↓</span></a>
-    </nav>
+    <div class="topbar-inner">
+      <a class="site-name" href="#top">Vishal Kaithoju</a>
+      <nav class="section-nav" aria-label="Gallery sections">
+        <a href="#gallery">Posters</a>
+        <a href="#drone-club">Drone Club</a>
+      </nav>
+    </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="cover" aria-labelledby="cover-title">
       <h1 class="cover-title" id="cover-title">my designs</h1>
       <div class="cover-fallback" aria-label="Three selected posters">
-        <button class="cover-poster cover-left" data-work="6" aria-label="Open Give it room"><img src="thumbs/give-it-room.webp" alt="Give it room poster"></button>
-        <button class="cover-poster cover-right" data-work="1" aria-label="Open Soft weather"><img src="thumbs/soft-weather.webp" alt="Soft weather poster"></button>
-        <button class="cover-poster cover-front" data-work="2" aria-label="Open Hold the light"><img src="thumbs/hold-the-light.webp" alt="Hold the light poster"></button>
+        <button type="button" class="cover-poster cover-left" data-work="6" aria-label="Open Give it room"><img src="thumbs/give-it-room.webp" alt="" width="480" height="640" decoding="async"></button>
+        <button type="button" class="cover-poster cover-right" data-work="1" aria-label="Open Soft weather"><img src="thumbs/soft-weather.webp" alt="" width="480" height="640" decoding="async"></button>
+        <button type="button" class="cover-poster cover-front" data-work="2" aria-label="Open Hold the light"><img src="thumbs/hold-the-light.webp" alt="" width="480" height="640" decoding="async" fetchpriority="high"></button>
       </div>
       <div id="cover-canvas" class="cover-canvas" aria-hidden="true"></div>
-      <div class="cover-bottom"><a href="#gallery" class="enter-link">THE COLLECTION <span>↓</span></a><span class="cover-count">01—24</span></div>
+      <div class="cover-bottom"><a href="#gallery" class="enter-link">Explore posters <span aria-hidden="true">↓</span></a></div>
     </section>
-    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-heading"><h2 id="gallery-title">Selected posters</h2><span>01—24</span></div>
+    <section class="gallery-section content-section" id="gallery" aria-labelledby="gallery-title" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="gallery-title">Selected posters</h2>
+        <div id="view-switch"></div>
+      </div>
       <div class="gallery" id="work-grid"></div>
     </section>
-    <section class="club-section" id="drone-club" aria-labelledby="club-title">
-      <div class="club-heading">
-        <h2 id="club-title">GRIET Drone Club</h2>
-        <p>Poster concepts for the drone workshop and ideathon.</p>
+    <section class="club-section content-section" id="drone-club" aria-labelledby="club-title" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <h2 id="club-title">GRIET Drone Club</h2>
+          <p>Poster concepts for the drone workshop and ideathon.</p>
+        </div>
+        <span class="collection-count">6 poster sets</span>
       </div>
       <div class="club-gallery" id="club-grid"></div>
       <p class="club-note">I made these for my college drone club. I didn’t make the cut, so the posters live here.</p>
     </section>
-    <p class="designer-credit">Designed by <a href="https://vishalkaithoju.com" target="_blank" rel="noopener noreferrer">Vishal ↗</a></p>
-    <footer class="footer">
-      <div class="grit-credit"><span class="made-with">made with</span><div class="grit-wordmark" aria-label="grit"><span class="grit-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="grit-letters" aria-hidden="true"><span class="grit-letter" tabindex="0"><span>g</span><canvas></canvas></span><span class="grit-letter" tabindex="0"><span>r</span><canvas></canvas></span><span class="grit-letter" tabindex="0"><span>i</span><canvas></canvas></span><span class="grit-letter" tabindex="0"><span>t</span><canvas></canvas></span></span></div></div>
-      <a class="open-grit" href="https://grit.blue/" target="_blank" rel="noopener noreferrer"><span class="shader-surface" aria-hidden="true"></span><span class="button-label">Open grit <span>↗</span></span></a>
+    <footer class="footer content-section">
+      <div class="footer-inner">
+        <div class="grit-credit"><span class="made-with">made with</span><div class="grit-wordmark" aria-label="grit"><span class="grit-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="grit-letters" aria-hidden="true"><span class="grit-letter"><span>g</span><canvas></canvas></span><span class="grit-letter"><span>r</span><canvas></canvas></span><span class="grit-letter"><span>i</span><canvas></canvas></span><span class="grit-letter"><span>t</span><canvas></canvas></span></span></div></div>
+        <a class="open-grit" href="https://grit.blue/" target="_blank" rel="noopener noreferrer"><span class="shader-surface" aria-hidden="true"></span><span class="button-label">Open Grit <span aria-hidden="true">↗</span></span></a>
+      </div>
+      <div class="footer-links">
+        <a href="https://vishalkaithoju.com" target="_blank" rel="noopener noreferrer">Vishal’s portfolio <span aria-hidden="true">↗</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
   </main>
-  <div class="reading-position" aria-hidden="true"><span id="reading-number">01</span><span class="reading-rule"></span><span>24</span></div>
-  <div class="art-cursor" aria-hidden="true"><span>VIEW<br>↗</span></div>
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
     <div class="viewer-shell">
-      <div class="viewer-header"><span id="viewer-count">01 / 24</span><h2 id="viewer-title"></h2><button type="button" id="close-viewer" aria-label="Close poster">CLOSE <span>×</span></button></div>
-      <div class="viewer-stage"><img id="viewer-image" alt=""></div>
+      <div class="viewer-header">
+        <span id="viewer-count"></span>
+        <h2 id="viewer-title"></h2>
+        <button type="button" id="close-viewer" aria-label="Close poster" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="viewer-stage">
+        <img id="viewer-image" alt="">
+        <p id="viewer-status" role="status" hidden></p>
+      </div>
       <div class="viewer-related" id="viewer-related" role="group" aria-label="Related poster variants" hidden></div>
-      <div class="viewer-footer"><div class="viewer-navigation"><button type="button" id="prev" aria-label="Previous poster">←</button><span id="viewer-category"></span><button type="button" id="next" aria-label="Next poster">→</button></div><div class="viewer-links"><button type="button" id="toggle-details" aria-expanded="false" aria-controls="viewer-details">DETAILS +</button><a id="viewer-download" download>DOWNLOAD ↗</a></div></div>
-      <div class="viewer-details" id="viewer-details" hidden><p id="viewer-copy"></p><div><span>IMAGE SOURCE</span><div id="viewer-sources"></div></div></div>
+      <div class="viewer-footer">
+        <div class="viewer-navigation">
+          <button type="button" id="prev" aria-label="Previous poster">←</button>
+          <span id="viewer-category" aria-live="polite"></span>
+          <button type="button" id="next" aria-label="Next poster">→</button>
+        </div>
+        <div class="viewer-links">
+          <button type="button" id="toggle-details" aria-expanded="false" aria-controls="viewer-details">Details +</button>
+          <a id="viewer-download" download>Download <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="viewer-details" id="viewer-details" hidden>
+        <p id="viewer-copy"></p>
+        <div id="viewer-attribution"><span>Image source</span><div id="viewer-sources"></div></div>
+      </div>
     </div>
   </dialog>
 </body>

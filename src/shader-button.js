@@ -34,5 +34,5 @@ export function createShaderButton(button,reduce){
  button.addEventListener('pointermove',e=>{const r=button.getBoundingClientRect();uniforms.pointer.value.set((e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)});
  function frame(now){raf=0;if(!visible||document.hidden)return;if(now-last>30){uniforms.time.value=now*.001;uniforms.hover.value+=(Number(hovered)-uniforms.hover.value)*.1;renderer.render(scene,camera);last=now;}raf=requestAnimationFrame(frame);}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible&&!raf)raf=requestAnimationFrame(frame)});
- addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();geometry.dispose();material.dispose();renderer.dispose()});
+ addEventListener('pagehide',event=>{if(event.persisted)return;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();geometry.dispose();material.dispose();renderer.dispose()});
 }

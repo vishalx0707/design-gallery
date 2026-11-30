@@ -1,15 +1,56 @@
-const path=require('path');
-const fs=require('fs');
+const path = require('node:path');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
 let esbuild;
-try{esbuild=require('esbuild')}catch{esbuild=require('C:/dev/dither-lab/node_modules/esbuild')}
-esbuild.buildSync({entryPoints:[path.join(__dirname,'src/gallery.js')],outfile:path.join(__dirname,'app.js'),bundle:true,format:'iife',target:['es2020'],minify:true,sourcemap:false,nodePaths:[path.join(__dirname,'node_modules'),'C:/dev/dither-lab/node_modules'],legalComments:'eof'});
-fs.copyFileSync(path.join(__dirname,'src','style.css'),path.join(__dirname,'style.css'));
-const crypto=require('crypto');
-const version=file=>crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,file))).digest('hex').slice(0,10);
-const html=fs.readFileSync(path.join(__dirname,'src','index.html'),'utf8').replace('style.css?v=2',`style.css?v=${version('style.css')}`).replace('app.js?v=2',`app.js?v=${version('app.js')}`);
-fs.writeFileSync(path.join(__dirname,'index.html'),html);
-const output=path.join(__dirname,'dist');
-fs.mkdirSync(output,{recursive:true});
-for(const file of ['index.html','style.css','app.js','data.js'])fs.copyFileSync(path.join(__dirname,file),path.join(output,file));
-for(const directory of ['fonts','posters','thumbs'])fs.cpSync(path.join(__dirname,directory),path.join(output,directory),{recursive:true});
-console.log('Built local gallery: Lenis + GSAP + Three.js');
+try {
+  esbuild = require('esbuild');
+} catch {
+  esbuild = require('C:/dev/dither-lab/node_modules/esbuild');
+}
+
+const file = name => path.join(__dirname, name);
+const options = {
+  bundle: true,
+  format: 'iife',
+  target: ['es2020'],
+  minify: true,
+  nodePaths: [file('node_modules'), 'C:/dev/dither-lab/node_modules'],
+  legalComments: 'eof',
+};
+
+esbuild.buildSync({
+  ...options,
+  entryPoints: [file('src/gallery.js')],
+  outfile: file('app.js'),
+  alias: {
+    react: 'preact/compat',
+    'react-dom': 'preact/compat',
+    'react-dom/client': 'preact/compat',
+    'react/jsx-runtime': 'preact/jsx-runtime',
+  },
+});
+esbuild.buildSync({
+  ...options,
+  entryPoints: [file('src/effects.js')],
+  outfile: file('effects.js'),
+  globalName: 'GalleryEffects',
+});
+
+fs.copyFileSync(file('src/style.css'), file('style.css'));
+const version = name => crypto.createHash('sha256').update(fs.readFileSync(file(name))).digest('hex').slice(0, 10);
+const html = fs.readFileSync(file('src/index.html'), 'utf8')
+  .replace(/(style\.css|app\.js|effects\.js)\?v=2/g, (_, name) => name + '?v=' + version(name));
+fs.writeFileSync(file('index.html'), html);
+fs.mkdirSync(file('dist'), { recursive: true });
+for (const name of ['index.html', 'style.css', 'app.js', 'effects.js', 'data.js']) {
+  fs.copyFileSync(file(name), file('dist/' + name));
+}
+for (const directory of ['fonts', 'posters', 'thumbs']) {
+  const source = file(directory);
+  const destination = file('dist/' + directory);
+  fs.cpSync(source, destination, { recursive: true });
+  for (const item of fs.readdirSync(destination, { withFileTypes: true })) {
+    if (item.isFile() && !fs.existsSync(path.join(source, item.name))) fs.unlinkSync(path.join(destination, item.name));
+  }
+}
+console.log('Built gallery and deferred WebGL effects');
